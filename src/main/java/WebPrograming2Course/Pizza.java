@@ -3,19 +3,8 @@ import java.util.ArrayList;
 import java.util.Hashtable;
 
 public class Pizza {
-    public String name;
-    private final ArrayList<String> ingredients;
-
-    public Pizza(String name, ArrayList<String>  ingredients){
-        this.name = name;
-        this.ingredients = ingredients;
-    }
-
-    @Override
-    public String toString() {
-        return name + ingredients.toString();
-    }
-
+    private String name;
+    private ArrayList<String> ingredients;
     public static Hashtable<Integer, Pizza> Menu = new Hashtable<>();
     public static Hashtable<Integer, String> Ingredients = new Hashtable<>();
     public static Pizza Peperoni;
@@ -25,6 +14,25 @@ public class Pizza {
     public static Pizza QuattroFormaggi;
     public static Pizza Margherita;
     public static Pizza BBQChicken;
+
+    public void setName(String name){
+        this.name = name;
+    }
+    public void setIngredients(ArrayList<String> ingredients){
+        this.ingredients = ingredients;
+    }
+    public String getName(){
+        return name;
+    }
+    public ArrayList<String>  getIngredients(){
+        return ingredients;
+    }
+
+    public Pizza(String name, ArrayList<String>  ingredients){
+        this.name = name;
+        this.ingredients = ingredients;
+    }
+
     public static void Storage (){
         Ingredients.put(1,"Dough");
         Ingredients.put(2,"Tomato sauce");
@@ -119,8 +127,13 @@ public class Pizza {
         BBQChicken = new Pizza("BBQ Chicken",ingredients);
     }
     public static void PrintMenu(){
-        for(int i = 0; i < Menu.size(); i++){
-            System.out.println(Menu.get(i+1));
+        for (Integer id : Pizza.Menu.keySet()) {
+            System.out.println(id + ". " + Pizza.Menu.get(id));
         }
+    }
+
+    @Override
+    public String toString() {
+        return name + ingredients.toString();
     }
 }

@@ -4,12 +4,25 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class Pizzeria {
-    private final String name;
+    private String name;
     private Hashtable <Integer, Pizza> Menu;
     private final Queue<Pizza> Order = new LinkedList<>();;
     private final Queue<Pizza> OrderDelivering = new LinkedList<>();;
     private int PizzaCount = 0;
     private int OrderNumber = 0;
+
+    public String getName() {
+        return name;
+    }
+    public Hashtable<Integer, Pizza> getMenu() {
+        return Menu;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setMenu(Hashtable <Integer, Pizza> Menu) {
+        this.Menu = Menu;
+    }
 
     public Pizzeria(String name, Hashtable <Integer, Pizza> Menu){
         this.name = name;
@@ -47,7 +60,11 @@ public class Pizzeria {
         OrderDelivering.clear();
     }
 
-    public String getName() { //?????????????????????????????????????????????????????????????????????????????
-        return name;
+    public String PizzeriaInfo(){
+        StringBuilder Menu = new StringBuilder();
+        for (Integer id : Pizza.Menu.keySet()) {
+            Menu.append(id).append(". ").append(Pizza.Menu.get(id)).append("\n");
+        }
+        return name + ": \n" + "Amount of pizza was made: " + PizzaCount +"\nMenu \n"+ Menu;
     }
 }

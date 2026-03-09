@@ -7,6 +7,26 @@ public class Customer {
     private String phone;
     private Queue <Pizza> pizza;
 
+    public void SetName(String name){
+        this.name = name;
+    }
+    public void SetSurname(String surname){
+        this.surname = surname;
+    }
+    public void SetPhone(String phone){
+        this.phone = phone;
+    }
+
+    public String GetName(){
+        return name;
+    }
+    public String GetSurname(){
+        return surname;
+    }
+    public String GetPhone(){
+        return phone;
+    }
+
     public Customer(String name, String surname, String phone){
         this.name = name;
         this.surname = surname;
@@ -26,11 +46,11 @@ public class Customer {
     }
 
     public Queue<Pizza> OrderCustomPizza(){
-        ArrayList<String> ingredients = new ArrayList<>();
         pizza = new LinkedList<>();
         Random random = new Random();
         int PizzaAmount = random.nextInt(1,4);
         for(int i = 0; i < PizzaAmount; i++) {
+            ArrayList<String> ingredients = new ArrayList<>();
             int IngredientAmount = random.nextInt(1, 6);
             ingredients.add(Pizza.Ingredients.get(1));
             for (int j = 0; j < IngredientAmount; j++) {
@@ -39,7 +59,7 @@ public class Customer {
             }
             Pizza CustomPizza = new Pizza("Custom Pizza",new ArrayList<>(ingredients));
             pizza.add(CustomPizza);
-            System.out.print("I`ll order " + CustomPizza.name+(i+1));
+            System.out.print("I`ll order " + CustomPizza.getName()+(i+1));
             System.out.println(" With: ");
             for(String ing: ingredients){
                 System.out.println(ing);
@@ -48,13 +68,8 @@ public class Customer {
         return pizza;
     }
 
-    public void Info(){
-        System.out.println("Name: "+name+"Surname: "+surname+"Phone number: "+phone);
-    }
-
-    public void Delete(){
-        this.name = null;
-        this.surname = null;
-        this.phone = null;
+    @Override
+    public String toString(){
+        return name + " "+surname+" " + phone;
     }
 }
