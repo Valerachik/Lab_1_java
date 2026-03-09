@@ -1,6 +1,7 @@
 package WebPrograming2Course;
 import java.util.Hashtable;
 import java.util.LinkedList;
+import java.util.Objects;
 import java.util.Queue;
 
 public class Pizzeria {
@@ -31,19 +32,42 @@ public class Pizzeria {
 
     public void GettingOrder(Queue<Pizza> PizzaOrder){
         if(!PizzaOrder.isEmpty()) {
-            Order.addAll(PizzaOrder);
-            PizzaCount += PizzaOrder.size();
-            OrderNumber++;
-            System.out.println("Order №" + OrderNumber + " contains");
-            for (Pizza pizza : Order) {
-                System.out.print(pizza + " ");
+            if (UpdateStorage(PizzaOrder)) {
+                Order.addAll(PizzaOrder);
+                PizzaCount += PizzaOrder.size();
+                OrderNumber++;
+                System.out.println("Order №" + OrderNumber + " contains");
+                for (Pizza pizza : Order) {
+                    System.out.print(pizza + " ");
+                }
+                System.out.println("Is been added to queue");
+                CookingOrder();
             }
-            System.out.println("Is been added to queue");
-            CookingOrder();
         }
-        else{
+        else {
             System.out.println("There no pizza in you`re order");
         }
+    }
+
+    public boolean UpdateStorage(Queue<Pizza> PizzaOrder){
+        int[] CheckIngredientsAmount = Pizza.IngredientsAmount.clone();
+        for (Pizza pizza : PizzaOrder){
+            for (String ing : pizza.getIngredients()){
+                for (int v = 1; v < Pizza.Ingredients.size()+1; v++){
+                    if(Objects.equals(ing, Pizza.Ingredients.get(v))){
+                        if(CheckIngredientsAmount[v-1]==0){
+                            System.out.println("Not enough ingredients!");
+                            return false;
+                        }
+                        else{
+                            CheckIngredientsAmount[v-1]-=1;
+                        }
+                    }
+                }
+            }
+        }
+        Pizza.IngredientsAmount = CheckIngredientsAmount.clone();
+        return true;
     }
 
     private void CookingOrder(){

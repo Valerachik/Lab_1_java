@@ -28,7 +28,9 @@ public class Main {
             System.out.println("2. Pizza Menu");
             System.out.println("3. Customers");
             System.out.println("4. See pizzeria info");
-            System.out.println("5. Exit");
+            System.out.println("5. See storage info");
+            System.out.println("6. restock storage");
+            System.out.println("7. Exit");
             try {
                 choose = scanner.nextInt();
             }
@@ -37,7 +39,6 @@ public class Main {
                 scanner.nextLine();
                 continue;
             }
-
             switch (choose){
                 case 1:
                     OrderPizza();
@@ -52,15 +53,23 @@ public class Main {
                     System.out.println(PizzaOne.PizzeriaInfo());
                     break;
                 case 5:
+                    Pizza.StorageInfo();
+                    break;
+                case 6:
+                    Pizza.RestockStorage();
+                    break;
+                case 7:
                     System.exit(0);
                     break;
+                default:
+                    System.out.println("Try again");
             }
         }
     }
     public static void OrderPizza(){
         Scanner scanner = new Scanner(System.in);
         RandomEvent();
-        int pizza;
+        int pizza = 0;
         int amount;
         Queue<Pizza> OrderPizza = new LinkedList<> ();
         System.out.println("Good afternoon! How much pizza do you what to order?");
@@ -72,22 +81,32 @@ public class Main {
             scanner.nextLine();
             return;
         }
-        for (int i = 0; i < amount; i++) {
-            System.out.println("What pizza do you what to order?");
-            Pizza.PrintMenu();
-            try {
-                pizza = scanner.nextInt();
-            }
-             catch (InputMismatchException e) {
-                System.out.println("That's not a number!");
+        if(amount <= 40 && amount >0) {
+            for (int i = 0; i < amount; i++) {
+                System.out.println("What pizza do you what to order?");
+                Pizza.PrintMenu();
+                try {
+                    pizza = scanner.nextInt();
+                }
+                catch (InputMismatchException e) {
+                    System.out.println("That's not a number!");
+                    scanner.nextLine();
+                    return;
+                }
                 scanner.nextLine();
-                return;
-
+                if(Pizza.Menu.get(pizza)!=null) {
+                    OrderPizza.add(Pizza.Menu.get(pizza));
+                }
+                else{
+                    System.out.println("There is no such pizza!");
+                    return;
+                }
             }
-            OrderPizza.add(Pizza.Menu.get(pizza));
+            PizzaOne.GettingOrder(OrderPizza);
+            OrderPizza.clear();
+        }else{
+            System.out.println("Too many pizza! Pizzeria can`t made so much");
         }
-        PizzaOne.GettingOrder(OrderPizza);
-        OrderPizza.clear();
     }
 
     public static void  PizzaMenu(){
@@ -144,7 +163,12 @@ public class Main {
                         return;
                     }
                     scanner.nextLine();
-                    ingredients.add(Pizza.Ingredients.get(ing));
+                    if(Pizza.Ingredients.get(ing)!=null) {
+                        ingredients.add(Pizza.Ingredients.get(ing));
+                    }else{
+                        System.out.println("There is no such ingredient!");
+                        return;
+                    }
                 }
                 Pizza newPizza = new Pizza(pizzzname,ingredients);
                 Pizza.Menu.put(pizzaIndex,newPizza);
@@ -166,8 +190,13 @@ public class Main {
                 return;
                 }
                 scanner.nextLine();
-                Pizza.Menu.remove(piz);
-                System.out.println("Pizza was removed from Menu");
+                if( Pizza.Menu.get(piz)!=null) {
+                    Pizza.Menu.remove(piz);
+                    System.out.println("Pizza was removed from Menu");
+                }else{
+                    System.out.println("There is no such pizza!");
+                    return;
+                }
                 break;
             case 4:
                 System.out.println("Choose pizza to be updated: ");
@@ -183,78 +212,80 @@ public class Main {
                 scanner.nextLine();
                 return;
                 }
-                scanner.nextLine();
-                System.out.println("Choose what you want to update: ");
-                System.out.println("1. Name");
-                System.out.println("2. Ingredients");
-                int ch;
-                try{
-                ch = scanner.nextInt();
-                }
-                catch (InputMismatchException e) {
-                System.out.println("That's not a number!");
-                scanner.nextLine();
-                return;
-                }
-                scanner.nextLine();
-                switch (ch){
-                    case 1:
-                        System.out.println("Write new name");
-                        String nam = scanner.nextLine();
-                        Pizza.Menu.get(pizz).setName(nam);
-                        break;
-                    case 2:
-                        System.out.println("How many ingredients you want to change?");
-                        int chg;
-                        try {
-                            chg = scanner.nextInt();
-                        }
-                        catch (InputMismatchException e) {
+                if(Pizza.Menu.get(pizz)!=null) {
+                    scanner.nextLine();
+                    System.out.println("Choose what you want to update: ");
+                    System.out.println("1. Name");
+                    System.out.println("2. Ingredients");
+                    int ch;
+                    try {
+                        ch = scanner.nextInt();
+                    } catch (InputMismatchException e) {
                         System.out.println("That's not a number!");
                         scanner.nextLine();
                         return;
-                        }
-                        scanner.nextLine();
-                        for(int j =0; j<chg;j++){
-                            System.out.println("Which ingredient you want to change? ");
-                            for(int i = 0; i <  Pizza.Menu.get(pizz).getIngredients().size(); i++){
-                                System.out.println((i+1)+". "+Pizza.Menu.get(pizz).getIngredients().get(i));
-                            }
-                            int in;
+                    }
+                    scanner.nextLine();
+                    switch (ch) {
+                        case 1:
+                            System.out.println("Write new name");
+                            String nam = scanner.nextLine();
+                            Pizza.Menu.get(pizz).setName(nam);
+                            break;
+                        case 2:
+                            System.out.println("How many ingredients you want to change?");
+                            int chg;
                             try {
-                                in = scanner.nextInt() - 1;
-                            }
-                            catch (InputMismatchException e) {
+                                chg = scanner.nextInt();
+                            } catch (InputMismatchException e) {
                                 System.out.println("That's not a number!");
                                 scanner.nextLine();
                                 return;
                             }
                             scanner.nextLine();
-                            System.out.println("To what ingredient you what to change it?");
-                            for(int i = 1; i < Pizza.Ingredients.size()+1; i++){
-                                System.out.println(i+" "+Pizza.Ingredients.get(i));
-                            }
-                            int newin;
-                            try {
-                                newin = scanner.nextInt();
-                            }
-                            catch (InputMismatchException e) {
-                                System.out.println("That's not a number!");
+                            for (int j = 0; j < chg; j++) {
+                                System.out.println("Which ingredient you want to change? ");
+                                for (int i = 0; i < Pizza.Menu.get(pizz).getIngredients().size(); i++) {
+                                    System.out.println((i + 1) + ". " + Pizza.Menu.get(pizz).getIngredients().get(i));
+                                }
+                                int in;
+                                try {
+                                    in = scanner.nextInt() - 1;
+                                } catch (InputMismatchException e) {
+                                    System.out.println("That's not a number!");
+                                    scanner.nextLine();
+                                    return;
+                                }
                                 scanner.nextLine();
-                                return;
+                                if (in >= 0 && in < Pizza.Menu.get(pizz).getIngredients().size()) {
+                                    System.out.println("To what ingredient you what to change it?");
+                                    for (int i = 1; i < Pizza.Ingredients.size() + 1; i++) {
+                                        System.out.println(i + " " + Pizza.Ingredients.get(i));
+                                    }
+                                    int newin;
+                                    try {
+                                        newin = scanner.nextInt();
+                                    } catch (InputMismatchException e) {
+                                        System.out.println("That's not a number!");
+                                        scanner.nextLine();
+                                        return;
+                                    }
+                                    scanner.nextLine();
+                                    Pizza.Menu.get(pizz).getIngredients().set(in, Pizza.Ingredients.get(newin));
+                                    System.out.println("Ingredient was changed!");
+                                }
                             }
-                            scanner.nextLine();
-                            Pizza.Menu.get(pizz).getIngredients().set(in, Pizza.Ingredients.get(newin));
-                            System.out.println("Ingredient was changed!");
-                        }
-                        break;
+                            break;
+                    }
+                }
+                else {
+                    System.out.println("There is no such pizza!");
+                    return;
                 }
                 break;
-            case 5:
-                Menu();
+            default:
                 break;
         }
-        Menu();
     }
     public static void  Customers(){
         Scanner scanner = new Scanner(System.in);
@@ -308,8 +339,13 @@ public class Main {
                     return;
                 }
                 scanner.nextLine();
-                Customers.remove(customer-1);
-                System.out.println("Customer was deleted!");
+                if(customer>=1&&customer<Customers.size()) {
+                    Customers.remove(customer - 1);
+                    System.out.println("Customer was deleted!");
+                }else{
+                    System.out.println("There is no such customer!");
+                    return;
+                }
                 break;
             case 4:
                 System.out.println("Choose customer to be updated");
@@ -328,63 +364,69 @@ public class Main {
                     return;
                 }
                 scanner.nextLine();
-                System.out.println("What do you what to update?");
-                System.out.println("1. Name");
-                System.out.println("2. Surname");
-                System.out.println("3. Phone number");
-                int up;
-                try {
-                    up = scanner.nextInt();
-                }
-                catch (InputMismatchException e) {
-                    System.out.println("That's not a number!");
+                if(customer_>=1&&customer_<Customers.size()) {
+                    System.out.println("What do you what to update?");
+                    System.out.println("1. Name");
+                    System.out.println("2. Surname");
+                    System.out.println("3. Phone number");
+                    int up;
+                    try {
+                        up = scanner.nextInt();
+                    } catch (InputMismatchException e) {
+                        System.out.println("That's not a number!");
+                        scanner.nextLine();
+                        return;
+                    }
                     scanner.nextLine();
+                    switch (up) {
+                        case 1:
+                            System.out.println("Write name: ");
+                            String name1 = scanner.nextLine();
+                            Customers.get(customer_ - 1).SetName(name1);
+                            System.out.println("Name was changed");
+                            break;
+                        case 2:
+                            System.out.println("Write surname: ");
+                            String surname1 = scanner.nextLine();
+                            Customers.get(customer_ - 1).SetSurname(surname1);
+                            System.out.println("Surname was changed");
+                            break;
+                        case 3:
+                            System.out.println("Write phone number: ");
+                            String phonenum = scanner.nextLine();
+                            Customers.get(customer_ - 1).SetPhone(phonenum);
+                            System.out.println("Phone number was changed");
+                            break;
+                        default:
+                            System.out.println("Try again!");
+                            break;
+                    }
+                }else{
+                    System.out.println("There is no such customer!");
                     return;
                 }
-                scanner.nextLine();
-                switch (up){
-                    case 1:
-                        System.out.println("Write name: ");
-                        String name1 = scanner.nextLine();
-                        Customers.get(customer_-1).SetName(name1);
-                        System.out.println("Name was changed");
-                        break;
-                    case 2:
-                        System.out.println("Write surname: ");
-                        String surname1 = scanner.nextLine();
-                        Customers.get(customer_-1).SetSurname(surname1);
-                        System.out.println("Surname was changed");
-                        break;
-                    case 3:
-                        System.out.println("Write phone number: ");
-                        String phonenum = scanner.nextLine();
-                        Customers.get(customer_-1).SetPhone(phonenum);
-                        System.out.println("Phone number was changed");
-                        break;
-                }
                 break;
-            case 5:
-                Menu();
+            default:
+                System.out.println("Try again!");
                 break;
         }
-        Menu();
     }
 
     public static void RandomEvent(){
-        System.out.println("Random Customer came!!");
         Random random = new Random();
         int RandomEvent = random.nextInt(0,2);
         if(RandomEvent == 1){
-                int RandomCustomer = random.nextInt(0,Customers.size());
-                int RandomOrder = random.nextInt(1,3);
-                switch(RandomOrder){
-                    case 1:
-                        PizzaOne.GettingOrder(Customers.get(RandomCustomer).OrderPizza(Pizza.Menu));
-                        break;
-                    case 2:
-                        PizzaOne.GettingOrder(Customers.get(RandomCustomer).OrderCustomPizza());
-                        break;
-                }
+            System.out.println("Random Customer came!!");
+            int RandomCustomer = random.nextInt(0,Customers.size());
+            int RandomOrder = random.nextInt(1,3);
+            switch(RandomOrder){
+                case 1:
+                    PizzaOne.GettingOrder(Customers.get(RandomCustomer).OrderPizza(Pizza.Menu));
+                    break;
+                case 2:
+                    PizzaOne.GettingOrder(Customers.get(RandomCustomer).OrderCustomPizza());
+                    break;
+            }
         }
     }
     public static void MenuCreator(){

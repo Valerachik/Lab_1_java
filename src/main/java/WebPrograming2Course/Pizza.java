@@ -1,5 +1,6 @@
 package WebPrograming2Course;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Hashtable;
 
 public class Pizza {
@@ -7,6 +8,7 @@ public class Pizza {
     private ArrayList<String> ingredients;
     public static Hashtable<Integer, Pizza> Menu = new Hashtable<>();
     public static Hashtable<Integer, String> Ingredients = new Hashtable<>();
+    public static int[] IngredientsAmount = new int[22];
     public static Pizza Peperoni;
     public static Pizza Veggie;
     public static Pizza MeatLovers;
@@ -56,6 +58,18 @@ public class Pizza {
         Ingredients.put(20,"BQQ sauce");
         Ingredients.put(21,"Chicken");
         Ingredients.put(22,"Red onion");
+        Arrays.fill(IngredientsAmount, 7);
+    }
+    public static void StorageInfo(){
+        for(int i =0; i < IngredientsAmount.length; i++){
+            System.out.println((i+1)+". "+Ingredients.get(i+1)+": "+IngredientsAmount[i]);
+        }
+    }
+    public static void RestockStorage(){
+        for(int i =0; i < IngredientsAmount.length; i++){
+            IngredientsAmount[i] +=5;
+        }
+        System.out.println("Storage was restock!");
     }
     public static void Peperoni(){
         ArrayList<String> ingredients = new ArrayList<>();
