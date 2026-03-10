@@ -1,29 +1,30 @@
 package WebPrograming2Course;
 import java.util.*;
 
+
 public class Customer {
     private String name;
     private String surname;
     private String phone;
     private Queue <Pizza> pizza;
 
-    public void SetName(String name){
+    public void setName(String name){
         this.name = name;
     }
-    public void SetSurname(String surname){
+    public void setSurname(String surname){
         this.surname = surname;
     }
-    public void SetPhone(String phone){
+    public void setPhone(String phone){
         this.phone = phone;
     }
 
-    public String GetName(){
+    public String getName(){
         return name;
     }
-    public String GetSurname(){
+    public String getSurname(){
         return surname;
     }
-    public String GetPhone(){
+    public String getPhone(){
         return phone;
     }
 
@@ -35,14 +36,20 @@ public class Customer {
 
     public Queue<Pizza> OrderPizza(Hashtable<Integer, Pizza> Menu){
         pizza = new LinkedList<>();
-        Random random = new Random();
-        int PizzaAmount = random.nextInt(1,4);
-        for (int i = 0; i < PizzaAmount; i++) {
-            int order = random.nextInt(1, Menu.size() + 1);
-            pizza.add(Menu.get(order));
-            System.out.println("I`ll order " + Menu.get(order));
+        if(Menu!=null) {
+            Random random = new Random();
+            int PizzaAmount = random.nextInt(1, 4);
+            for (int i = 0; i < PizzaAmount; i++) {
+                int order = random.nextInt(1, Menu.size() + 1);
+                pizza.add(Menu.get(order));
+                System.out.println("I`ll order " + Menu.get(order));
+            }
+            return pizza;
         }
-        return pizza;
+        else{
+            System.out.println("You have no pizza in Menu!");
+            return pizza = null;
+        }
     }
 
     public Queue<Pizza> OrderCustomPizza(){
@@ -71,5 +78,17 @@ public class Customer {
     @Override
     public String toString(){
         return name + " "+surname+" " + phone;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Customer customer = (Customer) o;
+        return Objects.equals(name, customer.name) && Objects.equals(surname, customer.surname) && Objects.equals(phone, customer.phone);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, surname, phone);
     }
 }

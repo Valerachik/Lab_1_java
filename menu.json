@@ -1,0 +1,78 @@
+[
+  {
+    "name": "BBQ Chicken",
+    "ingredients": [
+      "Dough",
+      "BQQ sauce",
+      "Chicken",
+      "Red onion",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Capricciosa",
+    "ingredients": [
+      "Dough",
+      "Tomato sauce",
+      "Ham",
+      "Mushrooms",
+      "Artichokes",
+      "Olives",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Margherita",
+    "ingredients": [
+      "Dough",
+      "Tomato sauce",
+      "Fresh basil",
+      "Olive oil",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Meat Lovers",
+    "ingredients": [
+      "Dough",
+      "Tomato sauce",
+      "Sausage",
+      "Ground beef",
+      "Bacon",
+      "Tomato sauce",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Peperoni",
+    "ingredients": [
+      "Dough",
+      "Tomato sauce",
+      "Peperoni",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Quattro Formaggi",
+    "ingredients": [
+      "Dough",
+      "Gorgonzola",
+      "Parmesan",
+      "Fontina",
+      "Mozzarella"
+    ]
+  },
+  {
+    "name": "Veggie",
+    "ingredients": [
+      "Dough",
+      "Tomato sauce",
+      "Bell peppers",
+      "Onions",
+      "Mushrooms",
+      "Olives",
+      "Tomatoes",
+      "Mozzarella"
+    ]
+  }
+]

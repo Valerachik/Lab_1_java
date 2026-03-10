@@ -1,4 +1,5 @@
 package WebPrograming2Course;
+import javax.xml.crypto.Data;
 import java.util.*;
 
 public class Main {
@@ -9,8 +10,7 @@ public class Main {
     public static Customer customer2 = new Customer("Evelin", "Ryabokon", "+380975646432");
     public static Customer customer3 = new Customer("Sofia", "Podkaura", "+380975124790");
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         Pizza.Storage();
         MenuCreator();
         Customers.add(customer);
@@ -27,10 +27,9 @@ public class Main {
             System.out.println("1. Order pizza");
             System.out.println("2. Pizza Menu");
             System.out.println("3. Customers");
-            System.out.println("4. See pizzeria info");
-            System.out.println("5. See storage info");
-            System.out.println("6. restock storage");
-            System.out.println("7. Exit");
+            System.out.println("4. Pizzeria info");
+            System.out.println("5. Storage");
+            System.out.println("6. Exit");
             try {
                 choose = scanner.nextInt();
             }
@@ -53,12 +52,36 @@ public class Main {
                     System.out.println(PizzaOne.PizzeriaInfo());
                     break;
                 case 5:
-                    Pizza.StorageInfo();
+                    System.out.println("Choose action with storage");
+                    System.out.println("1. See storage info");
+                    System.out.println("2. Restock storage");
+                    int cho;
+                    try {
+                        cho = scanner.nextInt();
+                    }
+                    catch (InputMismatchException e) {
+                        System.out.println("That's not a number!");
+                        scanner.nextLine();
+                        continue;
+                    }
+                    scanner.nextLine();
+                    switch (cho){
+                        case 1:
+                            Pizza.StorageInfo();
+                            break;
+                        case 2:
+                            Pizza.RestockStorage();
+                            break;
+                        default:
+                            System.out.println("Try again");
+                            break;
+                    }
                     break;
                 case 6:
-                    Pizza.RestockStorage();
-                    break;
-                case 7:
+                    DataManager.exportCustomers(Customers);
+                    DataManager.exportMenu();
+                    DataManager.exportPizzeria(PizzaOne);
+                    DataManager.exportStorage();
                     System.exit(0);
                     break;
                 default:
@@ -95,7 +118,7 @@ public class Main {
                 }
                 scanner.nextLine();
                 if(Pizza.Menu.get(pizza)!=null) {
-                    OrderPizza.add(Pizza.Menu.get(pizza));
+                    OrderPizza.add(PizzaOne.getMenu().get(pizza));
                 }
                 else{
                     System.out.println("There is no such pizza!");
@@ -339,7 +362,7 @@ public class Main {
                     return;
                 }
                 scanner.nextLine();
-                if(customer>=1&&customer<Customers.size()) {
+                if(customer>=1&&customer<=Customers.size()) {
                     Customers.remove(customer - 1);
                     System.out.println("Customer was deleted!");
                 }else{
@@ -382,19 +405,19 @@ public class Main {
                         case 1:
                             System.out.println("Write name: ");
                             String name1 = scanner.nextLine();
-                            Customers.get(customer_ - 1).SetName(name1);
+                            Customers.get(customer_ - 1).setName(name1);
                             System.out.println("Name was changed");
                             break;
                         case 2:
                             System.out.println("Write surname: ");
                             String surname1 = scanner.nextLine();
-                            Customers.get(customer_ - 1).SetSurname(surname1);
+                            Customers.get(customer_ - 1).setSurname(surname1);
                             System.out.println("Surname was changed");
                             break;
                         case 3:
                             System.out.println("Write phone number: ");
                             String phonenum = scanner.nextLine();
-                            Customers.get(customer_ - 1).SetPhone(phonenum);
+                            Customers.get(customer_ - 1).setPhone(phonenum);
                             System.out.println("Phone number was changed");
                             break;
                         default:

@@ -7,7 +7,7 @@ import java.util.Queue;
 public class Pizzeria {
     private String name;
     private Hashtable <Integer, Pizza> Menu;
-    private final Queue<Pizza> Order = new LinkedList<>();;
+    private final Queue<Pizza> Order = new LinkedList<>();
     private final Queue<Pizza> OrderDelivering = new LinkedList<>();;
     private int PizzaCount = 0;
     private int OrderNumber = 0;
@@ -38,7 +38,7 @@ public class Pizzeria {
                 OrderNumber++;
                 System.out.println("Order №" + OrderNumber + " contains");
                 for (Pizza pizza : Order) {
-                    System.out.print(pizza + " ");
+                    System.out.println(pizza + " ");
                 }
                 System.out.println("Is been added to queue");
                 CookingOrder();
@@ -50,24 +50,29 @@ public class Pizzeria {
     }
 
     public boolean UpdateStorage(Queue<Pizza> PizzaOrder){
-        int[] CheckIngredientsAmount = Pizza.IngredientsAmount.clone();
-        for (Pizza pizza : PizzaOrder){
-            for (String ing : pizza.getIngredients()){
-                for (int v = 1; v < Pizza.Ingredients.size()+1; v++){
-                    if(Objects.equals(ing, Pizza.Ingredients.get(v))){
-                        if(CheckIngredientsAmount[v-1]==0){
-                            System.out.println("Not enough ingredients!");
-                            return false;
-                        }
-                        else{
-                            CheckIngredientsAmount[v-1]-=1;
+        if(PizzaOrder!=null && !PizzaOrder.isEmpty()) {
+            int[] CheckIngredientsAmount = Pizza.IngredientsAmount.clone();
+            for (Pizza pizza : PizzaOrder) {
+                for (String ing : pizza.getIngredients()) {
+                    for (int v = 1; v < Pizza.Ingredients.size() + 1; v++) {
+                        if (Objects.equals(ing, Pizza.Ingredients.get(v))) {
+                            if (CheckIngredientsAmount[v - 1] == 0) {
+                                System.out.println("Not enough ingredients!");
+                                return false;
+                            } else {
+                                CheckIngredientsAmount[v - 1] -= 1;
+                            }
                         }
                     }
                 }
             }
+            Pizza.IngredientsAmount = CheckIngredientsAmount.clone();
+            return true;
         }
-        Pizza.IngredientsAmount = CheckIngredientsAmount.clone();
-        return true;
+        else {
+            System.out.println("No pizza in order!");
+            return false;
+        }
     }
 
     private void CookingOrder(){
