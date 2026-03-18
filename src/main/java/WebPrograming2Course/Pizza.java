@@ -17,7 +17,6 @@ public class Pizza {
     public static Pizza QuattroFormaggi;
     public static Pizza Margherita;
     public static Pizza BBQChicken;
-
     public void setName(String name){
         this.name = name;
     }
@@ -30,12 +29,10 @@ public class Pizza {
     public ArrayList<String>  getIngredients(){
         return ingredients;
     }
-
     public Pizza(String name, ArrayList<String>  ingredients){
         this.name = name;
         this.ingredients = ingredients;
     }
-
     public static void Storage (){
         Ingredients.put(1,"Dough");
         Ingredients.put(2,"Tomato sauce");
@@ -146,19 +143,16 @@ public class Pizza {
             System.out.println(id + ". " + Pizza.Menu.get(id));
         }
     }
-
     @Override
     public String toString() {
         return name + ingredients.toString();
     }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Pizza pizza = (Pizza) o;
         return Objects.equals(name, pizza.name) && Objects.equals(ingredients, pizza.ingredients);
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(name, ingredients);

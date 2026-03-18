@@ -1,5 +1,4 @@
 package WebPrograming2Course;
-import javax.xml.crypto.Data;
 import java.util.*;
 
 public class Main {
@@ -9,7 +8,6 @@ public class Main {
     public static Customer customer = new Customer("Valera", "Ditrikh", "+380975648790");
     public static Customer customer2 = new Customer("Evelin", "Ryabokon", "+380975646432");
     public static Customer customer3 = new Customer("Sofia", "Podkaura", "+380975124790");
-
     public static void main(String[] args) {
         Pizza.Storage();
         MenuCreator();
@@ -18,7 +16,6 @@ public class Main {
         Customers.add(customer3);
         Menu();
     }
-
     public static void Menu(){
         Scanner scanner = new Scanner(System.in);
         int choose;
@@ -131,8 +128,7 @@ public class Main {
             System.out.println("Too many pizza! Pizzeria can`t made so much");
         }
     }
-
-    public static void  PizzaMenu(){
+    public static void PizzaMenu(){
         Scanner scanner = new Scanner(System.in);
         int choose;
         System.out.println("Choose action you want to do with a customer");
@@ -310,7 +306,7 @@ public class Main {
                 break;
         }
     }
-    public static void  Customers(){
+    public static void Customers(){
         Scanner scanner = new Scanner(System.in);
         int choose;
         System.out.println("Choose action you want to do with a customer");
@@ -434,7 +430,6 @@ public class Main {
                 break;
         }
     }
-
     public static void RandomEvent(){
         Random random = new Random();
         int RandomEvent = random.nextInt(0,2);
@@ -468,5 +463,4 @@ public class Main {
         Pizza.Menu.put(6, Pizza.Margherita);
         Pizza.Menu.put(7, Pizza.BBQChicken);
     }
-
 }

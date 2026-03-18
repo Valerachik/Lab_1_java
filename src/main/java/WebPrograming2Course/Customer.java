@@ -80,15 +80,4 @@ public class Customer {
         return name + " "+surname+" " + phone;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Customer customer = (Customer) o;
-        return Objects.equals(name, customer.name) && Objects.equals(surname, customer.surname) && Objects.equals(phone, customer.phone);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(name, surname, phone);
-    }
 }

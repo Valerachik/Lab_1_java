@@ -1,5 +1,4 @@
 package WebPrograming2Course;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -46,7 +45,7 @@ public class DataManager {
     }
     public static void exportStorage() {
         ArrayList<String> Storage = new ArrayList<>(Pizza.Ingredients.values());
-        Storage.sort(Comparator.comparing(String::length));
+        Storage.sort(Comparator.comparing(String::valueOf));
         try (FileWriter writer = new FileWriter(FileNameStorage)) {
             gson.toJson(Storage, writer);
             System.out.println("Data was successfully saved in " + FileNameStorage);
